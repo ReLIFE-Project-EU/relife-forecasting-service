@@ -6,13 +6,16 @@ import pytest
 
 from relife_forecasting import building_examples
 from relife_forecasting.building_examples import BUILDING_ARCHETYPES
+from relife_forecasting.catalogue import records
 from relife_forecasting.catalogue.builders import build_archetype
+from relife_forecasting.catalogue.locations import COUNTRY_WEATHER_LOCATIONS
 from relife_forecasting.catalogue.spec import (
     ArchetypeSpec,
     BuildingCategory,
     BuildingTypeClass,
     ConstructionClass,
     Country,
+    WeatherLocation,
 )
 
 SAMPLE_ARCHETYPE_NAME = "XX_AB_1970-1979"
@@ -70,6 +73,21 @@ def test_builtin_archetype_inventory():
     names = [entry["name"] for entry in BUILDING_ARCHETYPES]
     assert set(names) == expected
     assert len(names) == len(expected)
+
+
+def test_archetype_defaults_to_its_capital():
+    spec = records.source_records()["GR_SFH_1946-1969"]
+    capital = COUNTRY_WEATHER_LOCATIONS[Country.GREECE]
+    assert (spec["latitude"], spec["longitude"]) == (capital.latitude, capital.longitude)
+
+
+def test_unnamed_weather_location_overrides_capital(monkeypatch):
+    name = "AT_SFH_1946-1969"
+    location = WeatherLocation(latitude=47.8095, longitude=13.055)
+    monkeypatch.setitem(records.at.RECORDS[name], "weather_location", location)
+
+    spec = records.source_records()[name]
+    assert (spec["latitude"], spec["longitude"]) == (location.latitude, location.longitude)
 
 
 def test_single_run_script_can_list_archetypes_without_service_dependencies(tmp_path):

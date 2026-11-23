@@ -1,11 +1,9 @@
-from ..spec import ArchetypeSpec, BuildingCategory, BuildingTypeClass, ConstructionClass, Country
+from ..spec import ArchetypeRecord, BuildingCategory, BuildingTypeClass, ConstructionClass, Country
 
-RECORDS: dict[str, ArchetypeSpec] = {
+RECORDS: dict[str, ArchetypeRecord] = {
     "CY_SFH_0-1945": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 52.9,
         "wall_thickness": 0.35,
         "n_floors": 1.75,
@@ -33,8 +31,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_SFH_1946-1969": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 52.9,
         "wall_thickness": 0.3,
         "n_floors": 1.75,
@@ -62,8 +58,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_SFH_1970-1979": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 52.9,
         "wall_thickness": 0.3,
         "n_floors": 1.75,
@@ -91,8 +85,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_SFH_1980-1989": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 52.9,
         "wall_thickness": 0.25,
         "n_floors": 1.75,
@@ -120,8 +112,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_SFH_1990-1999": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 52.9,
         "wall_thickness": 0.25,
         "n_floors": 1.75,
@@ -149,8 +139,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_SFH_2000-2010": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 53.1,
         "wall_thickness": 0.25,
         "n_floors": 1.75,
@@ -178,8 +166,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_SFH_2011-now": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 53.7,
         "wall_thickness": 0.25,
         "n_floors": 1.75,
@@ -207,8 +193,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_MFH_0-1945": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 89.4,
         "wall_thickness": 0.35,
         "n_floors": 3.6,
@@ -236,8 +220,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_MFH_1946-1969": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 89.4,
         "wall_thickness": 0.3,
         "n_floors": 3.6,
@@ -265,8 +247,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_MFH_1970-1979": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 89.4,
         "wall_thickness": 0.3,
         "n_floors": 3.6,
@@ -294,8 +274,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_MFH_1980-1989": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 89.4,
         "wall_thickness": 0.25,
         "n_floors": 3.6,
@@ -323,8 +301,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_MFH_1990-1999": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 89.4,
         "wall_thickness": 0.25,
         "n_floors": 3.6,
@@ -352,8 +328,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_MFH_2000-2010": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 89.4,
         "wall_thickness": 0.25,
         "n_floors": 3.6,
@@ -381,8 +355,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_MFH_2011-now": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 89.4,
         "wall_thickness": 0.25,
         "n_floors": 3.6,
@@ -410,8 +382,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_AB_0-1945": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 101.8,
         "wall_thickness": 0.35,
         "n_floors": 4.18,
@@ -439,8 +409,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_AB_1946-1969": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 95.2,
         "wall_thickness": 0.3,
         "n_floors": 4.11,
@@ -468,8 +436,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_AB_1970-1979": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 89.3,
         "wall_thickness": 0.3,
         "n_floors": 5.37,
@@ -497,8 +463,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_AB_1980-1989": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 105.1,
         "wall_thickness": 0.25,
         "n_floors": 4.64,
@@ -526,8 +490,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_AB_1990-1999": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 124,
         "wall_thickness": 0.25,
         "n_floors": 3.67,
@@ -555,8 +517,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_AB_2000-2010": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 121.2,
         "wall_thickness": 0.25,
         "n_floors": 3.56,
@@ -584,8 +544,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "CY_AB_2011-now": {
         "country": Country.CYPRUS.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 35.1856,
-        "longitude": 33.3823,
         "exposed_perimeter": 121.1,
         "wall_thickness": 0.25,
         "n_floors": 3.53,

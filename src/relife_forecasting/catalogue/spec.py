@@ -1,3 +1,4 @@
+from dataclasses import KW_ONLY, dataclass
 from enum import StrEnum
 from typing import NotRequired, TypedDict
 
@@ -49,19 +50,25 @@ class ConstructionClass(StrEnum):
     III = "class_iii"
 
 
-class ArchetypeSpec(TypedDict):
+@dataclass(frozen=True, slots=True)
+class WeatherLocation:
+    name: str | None = None
+    _: KW_ONLY
+    latitude: float
+    longitude: float
+
+
+class ArchetypeRecord(TypedDict):
     """Workbook inputs keyed by country_typology_period sheet name.
 
-    Coordinates are degrees, lengths m, areas m², U-values W/(m² K), and
-    surface thermal capacities J/K. Wall area includes windows. Window width
-    spans all façades. Floor counts can be fractional. Nonpositive net area
-    requests slab area × floors. System efficiencies and factors are ratios.
+    Lengths are in m, areas m², U-values W/(m² K), and surface thermal
+    capacities J/K. Wall area includes windows. Window width spans all façades.
+    Floor counts can be fractional. Nonpositive net area requests slab area ×
+    floors. System efficiencies and factors are ratios.
     """
 
     country: str
     category: str
-    latitude: float
-    longitude: float
     exposed_perimeter: float
     wall_thickness: float
     n_floors: float
@@ -85,6 +92,7 @@ class ArchetypeSpec(TypedDict):
     cooling_cop_generation: float
     dhw_eta_generation: float
 
+    weather_location: NotRequired[WeatherLocation]
     g_value: NotRequired[float]  # solar transmittance
     fp_electric: NotRequired[float]  # electric primary-energy factor
     thermal_bridge_delta_u: NotRequired[float]  # W/(m² K)
@@ -92,3 +100,10 @@ class ArchetypeSpec(TypedDict):
     occupants_full_load: NotRequired[float]  # W/m²
     appliances_full_load: NotRequired[float]  # W/m²
     ventilation_rate_1_per_h: NotRequired[float]  # UNI air changes/h
+
+
+class ArchetypeSpec(ArchetypeRecord):
+    """Archetype inputs with the weather location resolved in degrees."""
+
+    latitude: float
+    longitude: float

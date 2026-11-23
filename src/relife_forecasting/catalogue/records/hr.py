@@ -1,11 +1,9 @@
-from ..spec import ArchetypeSpec, BuildingCategory, BuildingTypeClass, ConstructionClass, Country
+from ..spec import ArchetypeRecord, BuildingCategory, BuildingTypeClass, ConstructionClass, Country
 
-RECORDS: dict[str, ArchetypeSpec] = {
+RECORDS: dict[str, ArchetypeRecord] = {
     "HR_SFH_0-1945": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 30.6,
         "wall_thickness": 0.35,
         "n_floors": 1.98,
@@ -33,8 +31,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_SFH_1946-1969": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 30.9,
         "wall_thickness": 0.3,
         "n_floors": 1.96,
@@ -62,8 +58,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_SFH_1970-1979": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 37.4,
         "wall_thickness": 0.3,
         "n_floors": 1.54,
@@ -91,8 +85,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_SFH_1980-1989": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 39.6,
         "wall_thickness": 0.25,
         "n_floors": 1.5,
@@ -120,8 +112,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_SFH_1990-1999": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 39,
         "wall_thickness": 0.25,
         "n_floors": 1.64,
@@ -149,8 +139,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_SFH_2000-2010": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 38.6,
         "wall_thickness": 0.25,
         "n_floors": 1.99,
@@ -178,8 +166,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_SFH_2011-now": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 39.1,
         "wall_thickness": 0.25,
         "n_floors": 2,
@@ -207,8 +193,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_MFH_0-1945": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 50.3,
         "wall_thickness": 0.35,
         "n_floors": 3.03,
@@ -236,8 +220,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_MFH_1946-1969": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 50.9,
         "wall_thickness": 0.3,
         "n_floors": 4.32,
@@ -265,8 +247,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_MFH_1970-1979": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 67.2,
         "wall_thickness": 0.3,
         "n_floors": 5.52,
@@ -294,8 +274,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_MFH_1980-1989": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 69.8,
         "wall_thickness": 0.25,
         "n_floors": 3.22,
@@ -323,8 +301,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_MFH_1990-1999": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 75.1,
         "wall_thickness": 0.25,
         "n_floors": 2.81,
@@ -352,8 +328,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_MFH_2000-2010": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 78.6,
         "wall_thickness": 0.25,
         "n_floors": 2.81,
@@ -381,8 +355,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_MFH_2011-now": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 78.6,
         "wall_thickness": 0.25,
         "n_floors": 2.81,
@@ -410,8 +382,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_AB_0-1945": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 101.8,
         "wall_thickness": 0.35,
         "n_floors": 4.18,
@@ -439,8 +409,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_AB_1946-1969": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 95.2,
         "wall_thickness": 0.3,
         "n_floors": 4.11,
@@ -468,8 +436,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_AB_1970-1979": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 89.3,
         "wall_thickness": 0.3,
         "n_floors": 5.37,
@@ -497,8 +463,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_AB_1980-1989": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 105.1,
         "wall_thickness": 0.25,
         "n_floors": 4.64,
@@ -526,8 +490,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_AB_1990-1999": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 124,
         "wall_thickness": 0.25,
         "n_floors": 3.67,
@@ -555,8 +517,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_AB_2000-2010": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 121.2,
         "wall_thickness": 0.25,
         "n_floors": 3.56,
@@ -584,8 +544,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "HR_AB_2011-now": {
         "country": Country.CROATIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 45.1,
-        "longitude": 15.2,
         "exposed_perimeter": 121.1,
         "wall_thickness": 0.25,
         "n_floors": 3.53,

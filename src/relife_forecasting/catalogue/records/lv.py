@@ -1,11 +1,9 @@
-from ..spec import ArchetypeSpec, BuildingCategory, BuildingTypeClass, ConstructionClass, Country
+from ..spec import ArchetypeRecord, BuildingCategory, BuildingTypeClass, ConstructionClass, Country
 
-RECORDS: dict[str, ArchetypeSpec] = {
+RECORDS: dict[str, ArchetypeRecord] = {
     "LV_SFH_0-1945": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 42.3,
         "wall_thickness": 0.35,
         "n_floors": 1.9,
@@ -33,8 +31,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_SFH_1946-1969": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 42.3,
         "wall_thickness": 0.3,
         "n_floors": 1.9,
@@ -62,8 +58,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_SFH_1970-1979": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 42.3,
         "wall_thickness": 0.3,
         "n_floors": 1.9,
@@ -91,8 +85,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_SFH_1980-1989": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 36,
         "wall_thickness": 0.25,
         "n_floors": 1.9,
@@ -120,8 +112,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_SFH_1990-1999": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 35.9,
         "wall_thickness": 0.25,
         "n_floors": 1.9,
@@ -149,8 +139,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_SFH_2000-2010": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 36.1,
         "wall_thickness": 0.25,
         "n_floors": 1.9,
@@ -178,8 +166,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_SFH_2011-now": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 37.4,
         "wall_thickness": 0.25,
         "n_floors": 1.9,
@@ -207,8 +193,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_MFH_0-1945": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 70.1,
         "wall_thickness": 0.35,
         "n_floors": 5,
@@ -236,8 +220,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_MFH_1946-1969": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 70.1,
         "wall_thickness": 0.3,
         "n_floors": 6.7,
@@ -265,8 +247,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_MFH_1970-1979": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 70.1,
         "wall_thickness": 0.3,
         "n_floors": 7,
@@ -294,8 +274,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_MFH_1980-1989": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 59.9,
         "wall_thickness": 0.25,
         "n_floors": 7,
@@ -323,8 +301,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_MFH_1990-1999": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 59.5,
         "wall_thickness": 0.25,
         "n_floors": 6.8,
@@ -352,8 +328,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_MFH_2000-2010": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 59.9,
         "wall_thickness": 0.25,
         "n_floors": 4.4,
@@ -381,8 +355,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_MFH_2011-now": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 62.1,
         "wall_thickness": 0.25,
         "n_floors": 4,
@@ -410,8 +382,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_AB_0-1945": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 101.7,
         "wall_thickness": 0.35,
         "n_floors": 4.2,
@@ -439,8 +409,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_AB_1946-1969": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 95.2,
         "wall_thickness": 0.3,
         "n_floors": 4.1,
@@ -468,8 +436,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_AB_1970-1979": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 89.2,
         "wall_thickness": 0.3,
         "n_floors": 5.4,
@@ -497,8 +463,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_AB_1980-1989": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 105.1,
         "wall_thickness": 0.25,
         "n_floors": 4.6,
@@ -526,8 +490,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_AB_1990-1999": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 123.9,
         "wall_thickness": 0.25,
         "n_floors": 3.7,
@@ -555,8 +517,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_AB_2000-2010": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 121.3,
         "wall_thickness": 0.25,
         "n_floors": 3.6,
@@ -584,8 +544,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "LV_AB_2011-now": {
         "country": Country.LATVIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 56.8796,
-        "longitude": 24.6032,
         "exposed_perimeter": 121,
         "wall_thickness": 0.25,
         "n_floors": 3.5,

@@ -1,11 +1,9 @@
-from ..spec import ArchetypeSpec, BuildingCategory, BuildingTypeClass, ConstructionClass, Country
+from ..spec import ArchetypeRecord, BuildingCategory, BuildingTypeClass, ConstructionClass, Country
 
-RECORDS: dict[str, ArchetypeSpec] = {
+RECORDS: dict[str, ArchetypeRecord] = {
     "FR_SFH_0-1945": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 42.7,
         "wall_thickness": 0.35,
         "n_floors": 1.6,
@@ -33,8 +31,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_SFH_1946-1969": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 42.7,
         "wall_thickness": 0.3,
         "n_floors": 1.6,
@@ -62,8 +58,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_SFH_1970-1979": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 42.7,
         "wall_thickness": 0.3,
         "n_floors": 1.6,
@@ -91,8 +85,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_SFH_1980-1989": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 42.7,
         "wall_thickness": 0.25,
         "n_floors": 1.6,
@@ -120,8 +112,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_SFH_1990-1999": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 42.7,
         "wall_thickness": 0.25,
         "n_floors": 1.6,
@@ -149,8 +139,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_SFH_2000-2010": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 42.7,
         "wall_thickness": 0.25,
         "n_floors": 1.6,
@@ -178,8 +166,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_SFH_2011-now": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 42.7,
         "wall_thickness": 0.25,
         "n_floors": 1.6,
@@ -207,8 +193,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_MFH_0-1945": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 55.7,
         "wall_thickness": 0.35,
         "n_floors": 4,
@@ -236,8 +220,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_MFH_1946-1969": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 57.8,
         "wall_thickness": 0.3,
         "n_floors": 4,
@@ -265,8 +247,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_MFH_1970-1979": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 60.3,
         "wall_thickness": 0.3,
         "n_floors": 4,
@@ -294,8 +274,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_MFH_1980-1989": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 65.2,
         "wall_thickness": 0.25,
         "n_floors": 4,
@@ -323,8 +301,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_MFH_1990-1999": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 61.2,
         "wall_thickness": 0.25,
         "n_floors": 4,
@@ -352,8 +328,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_MFH_2000-2010": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 56.3,
         "wall_thickness": 0.25,
         "n_floors": 4,
@@ -381,8 +355,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_MFH_2011-now": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 54.3,
         "wall_thickness": 0.25,
         "n_floors": 4,
@@ -410,8 +382,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_AB_0-1945": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 101.7,
         "wall_thickness": 0.35,
         "n_floors": 4.18,
@@ -439,8 +409,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_AB_1946-1969": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 95.2,
         "wall_thickness": 0.3,
         "n_floors": 4.11,
@@ -468,8 +436,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_AB_1970-1979": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 89.2,
         "wall_thickness": 0.3,
         "n_floors": 5.37,
@@ -497,8 +463,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_AB_1980-1989": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 105.1,
         "wall_thickness": 0.25,
         "n_floors": 4.64,
@@ -526,8 +490,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_AB_1990-1999": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 123.9,
         "wall_thickness": 0.25,
         "n_floors": 3.67,
@@ -555,8 +517,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_AB_2000-2010": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 121.3,
         "wall_thickness": 0.25,
         "n_floors": 3.56,
@@ -584,8 +544,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "FR_AB_2011-now": {
         "country": Country.FRANCE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 46.2276,
-        "longitude": 2.2137,
         "exposed_perimeter": 121,
         "wall_thickness": 0.25,
         "n_floors": 3.53,

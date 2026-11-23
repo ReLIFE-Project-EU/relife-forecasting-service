@@ -1,11 +1,9 @@
-from ..spec import ArchetypeSpec, BuildingCategory, BuildingTypeClass, ConstructionClass, Country
+from ..spec import ArchetypeRecord, BuildingCategory, BuildingTypeClass, ConstructionClass, Country
 
-RECORDS: dict[str, ArchetypeSpec] = {
+RECORDS: dict[str, ArchetypeRecord] = {
     "GR_SFH_0-1945": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 56.9,
         "wall_thickness": 0.35,
         "n_floors": 1,
@@ -33,8 +31,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_SFH_1946-1969": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 56.9,
         "wall_thickness": 0.3,
         "n_floors": 1,
@@ -62,8 +58,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_SFH_1970-1979": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 56.9,
         "wall_thickness": 0.3,
         "n_floors": 1,
@@ -91,8 +85,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_SFH_1980-1989": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 71.5,
         "wall_thickness": 0.25,
         "n_floors": 1,
@@ -120,8 +112,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_SFH_1990-1999": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 73.7,
         "wall_thickness": 0.25,
         "n_floors": 1,
@@ -149,8 +139,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_SFH_2000-2010": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 71.8,
         "wall_thickness": 0.25,
         "n_floors": 1,
@@ -178,8 +166,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_SFH_2011-now": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 54.4,
         "wall_thickness": 0.25,
         "n_floors": 1,
@@ -207,8 +193,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_MFH_0-1945": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 59.4,
         "wall_thickness": 0.35,
         "n_floors": 3.2,
@@ -236,8 +220,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_MFH_1946-1969": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 59.4,
         "wall_thickness": 0.3,
         "n_floors": 3.2,
@@ -265,8 +247,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_MFH_1970-1979": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 59.4,
         "wall_thickness": 0.3,
         "n_floors": 3.2,
@@ -294,8 +274,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_MFH_1980-1989": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 84.4,
         "wall_thickness": 0.25,
         "n_floors": 3.2,
@@ -323,8 +301,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_MFH_1990-1999": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 87.6,
         "wall_thickness": 0.25,
         "n_floors": 3.2,
@@ -352,8 +328,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_MFH_2000-2010": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 83.9,
         "wall_thickness": 0.25,
         "n_floors": 3.2,
@@ -381,8 +355,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_MFH_2011-now": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 74.8,
         "wall_thickness": 0.25,
         "n_floors": 3.2,
@@ -410,8 +382,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_AB_0-1945": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 101.7,
         "wall_thickness": 0.35,
         "n_floors": 4.2,
@@ -439,8 +409,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_AB_1946-1969": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 95.2,
         "wall_thickness": 0.3,
         "n_floors": 4.1,
@@ -468,8 +436,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_AB_1970-1979": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 89.2,
         "wall_thickness": 0.3,
         "n_floors": 5.4,
@@ -497,8 +463,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_AB_1980-1989": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 105.1,
         "wall_thickness": 0.25,
         "n_floors": 4.6,
@@ -526,8 +490,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_AB_1990-1999": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 123.9,
         "wall_thickness": 0.25,
         "n_floors": 3.7,
@@ -555,8 +517,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_AB_2000-2010": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 121.3,
         "wall_thickness": 0.25,
         "n_floors": 3.6,
@@ -584,8 +544,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "GR_AB_2011-now": {
         "country": Country.GREECE.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 39.0742,
-        "longitude": 21.8243,
         "exposed_perimeter": 121,
         "wall_thickness": 0.25,
         "n_floors": 3.5,

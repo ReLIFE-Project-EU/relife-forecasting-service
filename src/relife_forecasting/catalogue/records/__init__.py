@@ -1,4 +1,5 @@
-from ..spec import ArchetypeSpec
+from ..locations import COUNTRY_WEATHER_LOCATIONS
+from ..spec import ArchetypeSpec, Country
 from . import (
     at,
     be,
@@ -61,10 +62,18 @@ COUNTRIES = (
 
 
 def source_records() -> dict[str, ArchetypeSpec]:
-    records = {}
-    for country in COUNTRIES:
-        for name, spec in country.items():
+    records: dict[str, ArchetypeSpec] = {}
+    for country_records in COUNTRIES:
+        for name, record in country_records.items():
             if name in records:
                 raise ValueError(f"Duplicate archetype {name}")
-            records[name] = spec.copy()
+            inputs = record.copy()
+            location = inputs.pop("weather_location", None)
+            if location is None:
+                location = COUNTRY_WEATHER_LOCATIONS[Country(inputs["country"])]
+            records[name] = {
+                **inputs,
+                "latitude": location.latitude,
+                "longitude": location.longitude,
+            }
     return records

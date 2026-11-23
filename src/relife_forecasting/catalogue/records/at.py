@@ -1,11 +1,9 @@
-from ..spec import ArchetypeSpec, BuildingCategory, BuildingTypeClass, ConstructionClass, Country
+from ..spec import ArchetypeRecord, BuildingCategory, BuildingTypeClass, ConstructionClass, Country
 
-RECORDS: dict[str, ArchetypeSpec] = {
+RECORDS: dict[str, ArchetypeRecord] = {
     "AT_SFH_0-1945": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 40.5,
         "wall_thickness": 0.35,
         "n_floors": 2,
@@ -34,8 +32,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_SFH_1946-1969": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 39.4,
         "wall_thickness": 0.3,
         "n_floors": 2,
@@ -64,8 +60,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_SFH_1970-1979": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 41.8,
         "wall_thickness": 0.3,
         "n_floors": 2,
@@ -94,8 +88,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_SFH_1980-1989": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 42.2,
         "wall_thickness": 0.25,
         "n_floors": 2,
@@ -124,8 +116,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_SFH_1990-1999": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 41.7,
         "wall_thickness": 0.25,
         "n_floors": 2,
@@ -154,8 +144,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_SFH_2000-2010": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 41.1,
         "wall_thickness": 0.25,
         "n_floors": 2,
@@ -184,8 +172,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_SFH_2011-now": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.SINGLE_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 41.0,
         "wall_thickness": 0.25,
         "n_floors": 2,
@@ -214,8 +200,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_MFH_0-1945": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 71.0,
         "wall_thickness": 0.35,
         "n_floors": 3,
@@ -244,8 +228,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_MFH_1946-1969": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 57.4,
         "wall_thickness": 0.3,
         "n_floors": 3,
@@ -274,8 +256,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_MFH_1970-1979": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 62.5,
         "wall_thickness": 0.3,
         "n_floors": 3,
@@ -304,8 +284,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_MFH_1980-1989": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 63.1,
         "wall_thickness": 0.25,
         "n_floors": 3,
@@ -334,8 +312,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_MFH_1990-1999": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 61.5,
         "wall_thickness": 0.25,
         "n_floors": 3,
@@ -364,8 +340,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_MFH_2000-2010": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 61.4,
         "wall_thickness": 0.25,
         "n_floors": 3,
@@ -394,8 +368,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_MFH_2011-now": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.MULTI_FAMILY_HOUSE.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 61.5,
         "wall_thickness": 0.25,
         "n_floors": 3,
@@ -424,8 +396,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_AB_0-1945": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 109.2,
         "wall_thickness": 0.35,
         "n_floors": 4,
@@ -454,8 +424,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_AB_1946-1969": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 91.6,
         "wall_thickness": 0.3,
         "n_floors": 4,
@@ -484,8 +452,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_AB_1970-1979": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 99.4,
         "wall_thickness": 0.3,
         "n_floors": 4,
@@ -514,8 +480,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_AB_1980-1989": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 100.9,
         "wall_thickness": 0.25,
         "n_floors": 4,
@@ -544,8 +508,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_AB_1990-1999": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 98.6,
         "wall_thickness": 0.25,
         "n_floors": 4,
@@ -574,8 +536,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_AB_2000-2010": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 98.3,
         "wall_thickness": 0.25,
         "n_floors": 4,
@@ -604,8 +564,6 @@ RECORDS: dict[str, ArchetypeSpec] = {
     "AT_AB_2011-now": {
         "country": Country.AUSTRIA.value,
         "category": BuildingCategory.APARTMENT_BUILDINGS.value,
-        "latitude": 48.2082,
-        "longitude": 16.3738,
         "exposed_perimeter": 98.3,
         "wall_thickness": 0.25,
         "n_floors": 4,
