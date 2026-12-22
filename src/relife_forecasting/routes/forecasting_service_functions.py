@@ -52,6 +52,22 @@ _SUPPORTED_BUILDING_TYPE_CLASSES = frozenset(_PBE_OCCUPANTS_SCHEDULE_WORKDAYS.ke
 # JSON / Data utilities
 # =============================================================================
 
+def _numeric_array_to_list(values: Any) -> List[Any]:
+    """1-D numeric array -> list of floats where NaN/inf become None (valid JSON)."""
+    arr = np.asarray(values, dtype=float)
+    out = arr.tolist()
+    for i in np.flatnonzero(~np.isfinite(arr)):
+        out[i] = None
+    return out
+
+
+def _finite_or_none(value: Any) -> Any:
+    """Scalar float -> None when NaN/inf (JSON has no representation for them)."""
+    if isinstance(value, float) and not np.isfinite(value):
+        return None
+    return value
+
+
 def to_jsonable(obj: Any) -> Any:
     """
     Convert an arbitrary Python object into a JSON-serializable structure.
@@ -59,8 +75,11 @@ def to_jsonable(obj: Any) -> Any:
     This is a permissive converter intended for returning complex objects
     (numpy/pandas outputs) in API responses.
     """
-    if isinstance(obj, (str, int, float, bool)) or obj is None:
+    if isinstance(obj, (str, int, bool)) or obj is None:
         return obj
+
+    if isinstance(obj, float):
+        return _finite_or_none(obj)
 
     if isinstance(obj, dict):
         return {k: to_jsonable(v) for k, v in obj.items()}
@@ -69,13 +88,15 @@ def to_jsonable(obj: Any) -> Any:
         return [to_jsonable(v) for v in obj]
 
     if isinstance(obj, np.ndarray):
-        return obj.tolist()
+        if obj.ndim == 1 and np.issubdtype(obj.dtype, np.number):
+            return _numeric_array_to_list(obj)
+        return to_jsonable(obj.tolist())
 
     if isinstance(obj, np.generic):
-        return obj.item()
+        return to_jsonable(obj.item())
 
     if isinstance(obj, (pd.Series, pd.Index)):
-        return obj.tolist()
+        return to_jsonable(obj.to_numpy()) if obj.dtype != object else to_jsonable(obj.tolist())
 
     if isinstance(obj, pd.DataFrame):
         return {col: to_jsonable(obj[col].values) for col in obj.columns}
@@ -95,8 +116,11 @@ def clean_and_jsonable(obj: Any) -> Any:
       - recursively sanitize object arrays
       - sanitize DataFrames into column-wise dicts
     """
-    if isinstance(obj, (str, int, float, bool)) or obj is None:
+    if isinstance(obj, (str, int, bool)) or obj is None:
         return obj
+
+    if isinstance(obj, float):
+        return _finite_or_none(obj)
 
     if isinstance(obj, dict):
         return {k: clean_and_jsonable(v) for k, v in obj.items()}
@@ -105,16 +129,18 @@ def clean_and_jsonable(obj: Any) -> Any:
         return [clean_and_jsonable(x) for x in obj]
 
     if isinstance(obj, np.ndarray):
-        if np.issubdtype(obj.dtype, np.number):
-            return obj.astype(float).tolist()
+        if obj.ndim == 1 and np.issubdtype(obj.dtype, np.number):
+            return _numeric_array_to_list(obj)
         return [clean_and_jsonable(x) for x in obj.tolist()]
 
     if isinstance(obj, np.generic):
         if np.issubdtype(type(obj), np.number):
-            return float(obj)
+            return _finite_or_none(float(obj))
         return obj.item()
 
     if isinstance(obj, (pd.Series, pd.Index)):
+        if obj.dtype != object and np.issubdtype(obj.dtype, np.number):
+            return _numeric_array_to_list(obj.to_numpy())
         return [clean_and_jsonable(x) for x in obj.tolist()]
 
     if isinstance(obj, pd.DataFrame):
@@ -124,6 +150,26 @@ def clean_and_jsonable(obj: Any) -> Any:
         return obj.tolist()
     except AttributeError:
         return str(obj)
+
+
+def select_hourly_columns(hourly: pd.DataFrame, columns: Optional[str]) -> pd.DataFrame:
+    """
+    Keep only the requested hourly columns in an API response.
+
+    ``columns`` is a comma-separated list (e.g. ``"Q_H,Q_C,Q_HC,T_op"``); None/empty keeps
+    every column. pybuildingenergy >= 2.1 returns ~75 hourly columns (vs 6 before), so
+    clients that need a few can ask for just those. Unknown names raise HTTP 422.
+    """
+    if columns is None or not str(columns).strip():
+        return hourly
+    wanted = [c.strip() for c in str(columns).split(",") if c.strip()]
+    missing = [c for c in wanted if c not in hourly.columns]
+    if missing:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Unknown hourly_columns {missing}. Available: {sorted(map(str, hourly.columns))}",
+        )
+    return hourly[wanted]
 
 
 def dict_to_df_records(df: pd.DataFrame) -> List[Dict[str, Any]]:
@@ -217,6 +263,12 @@ def drop_iso52016_warmup_rows(hourly: pd.DataFrame) -> pd.DataFrame:
     path the library keeps the original year labels from the weather file, and
     those files often carry a different year per month.
     """
+    # pybuildingenergy >= 2.1 already returns a single year. A full-year frame has no
+    # warm-up to drop, even when the index repeats a label (e.g. the DST fall-back hour
+    # on the PVGIS path), so duplicates must not be read as warm-up copies.
+    if len(hourly) in (8760, 8784):
+        return hourly
+
     # Taken from the index values rather than Index.duplicated(), which caches
     # is_unique on the input and leaves the trimmed result reporting it stale.
     is_copy = hourly.index.to_series().duplicated(keep="last").to_numpy()
@@ -640,6 +692,11 @@ def simulate_building_worker(building_name: str, bui: dict, system: dict) -> Dic
       }
     """
     try:
+        # Same normalisation as /simulate: the HVAC input must be turned into the
+        # structure pybuildingenergy expects (dataframes), not used as stored.
+        validation = validate_bui_and_system(bui, system)
+        bui = validation["bui_checked"]
+        system = validation["system_checked"]
 
         @retry_on_transient_error()
         def _run_worker_pvgis():
@@ -728,8 +785,8 @@ def scale_bui_floor_area(
     The building keeps its footprint shape, height and number of floors, so every
     plan-view length grows by ``s = sqrt(k)`` with ``k = new_area / old_area``:
 
-      - ``net_floor_area``, roof and slab areas, system capacities  -> x k
-      - ``exposed_perimeter``                                       -> x s
+      - ``net_floor_area``, ``volume``, roof and slab areas, capacities -> x k
+      - ``exposed_perimeter``, thermal-bridge length / total (W/K)  -> x s
       - opaque vertical walls and windows (area; window width)      -> x s
 
     The volume (area x height) therefore scales with k. If ``new_floor_area``
@@ -749,6 +806,8 @@ def scale_bui_floor_area(
     s = k ** 0.5
 
     building["net_floor_area"] = float(new_floor_area)
+    if isinstance(building.get("volume"), (int, float)):
+        building["volume"] *= k
     if isinstance(building.get("exposed_perimeter"), (int, float)):
         building["exposed_perimeter"] *= s
 
@@ -764,6 +823,13 @@ def scale_bui_floor_area(
             surface["area"] *= factor
         if kind == "window" and isinstance(surface.get("width"), (int, float)):
             surface["width"] *= s
+
+    # Thermal bridges are linear: their total (W/K) and length follow the plan lengths.
+    construction = (scaled.get("building_parameters") or {}).get("construction")
+    if isinstance(construction, dict):
+        for key in ("thermal_bridge_heat_W_K", "thermal_bridge_length_m"):
+            if isinstance(construction.get(key), (int, float)):
+                construction[key] *= s
 
     capacities = (scaled.get("building_parameters") or {}).get("system_capacities")
     if isinstance(capacities, dict):

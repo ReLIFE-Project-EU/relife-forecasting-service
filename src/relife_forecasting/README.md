@@ -754,7 +754,7 @@ Required field: `bui`. `system` is required only if `use_heat_pump=true` in cust
 - `u_window` (float, optional)
 - `u_slab` (float, optional)
 - `use_heat_pump` (bool, default `false`) — update system to heat pump
-- `heat_pump_cop` (float, default `3.2`) — COP used when `use_heat_pump=true`
+- `heat_pump_cop` (float, default `3.2`) — fallback COP for hours without valid outdoor temperature
 
 Required rule:
 - you must specify **at least one** of `u_wall`, `u_roof`, `u_window`, `u_slab`.
@@ -1136,7 +1136,20 @@ apply_u_values_to_bui(
 | Name | Location | Type | Default | Description |
 |------|----------|------|---------|-------------|
 | `use_heat_pump` | query | bool | `false` | If `true`, update system to heat pump |
-| `heat_pump_cop` | query | float | `3.2` | COP used when `use_heat_pump=true` |
+| `heat_pump_cop` | query | float | `3.2` | Fallback COP for hours without valid outdoor temperature |
+
+With `use_heat_pump=true`, Forecasting estimates COP for each hour using the
+simulated outdoor temperature (`T_ext`) and an assumed 45 °C water supply
+temperature. It limits the temperature lift to the 15–60 K range of the fitted
+air-source curve. [Staffell et al. (2012), equation 4](https://doi.org/10.1039/C2EE22653G)
+
+The hourly COP is returned as `primary_energy_uni11300.hourly_results[].heat_pump_cop`.
+The annual `summary.heat_pump_cop` is total heat supplied divided by heat pump
+electricity excluding auxiliaries. It is null if there is no heating demand.
+`summary.heat_pump_cop_fallback_hours` counts hours that use the fallback.
+When PV is enabled, the solar analysis matches generation to the resulting
+hourly delivered electricity, including auxiliaries and cooling. The UNI/TS
+11300 primary energy figures describe demand before PV matching.
 
 ### Single-scenario mode (NEW)
 | Name | Location | Type | Default | Description |

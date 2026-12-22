@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional, Union
 import numpy as np
 import pandas as pd
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi import Body, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import HTMLResponse
 
@@ -106,6 +107,9 @@ enhanced and calibrated within the ReLIFE project framework.
 """,
     version=__version__,
 )
+
+# Hourly results are large JSON (8760 rows x up to ~75 columns): compress them.
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 app.include_router(health.router)
 app.include_router(archetypes.router)
@@ -293,6 +297,10 @@ async def simulate_building(
     country: Optional[str] = Query(None, description="Country. Required when archetype=True."),
     name: Optional[str] = Query(None, description="Archetype name. Required when archetype=True."),
     floor_area: Optional[float] = Query(None, gt=0, description="Net floor area (m²) for archetypes. If different from the archetype value, the geometry (walls, windows, roof, slab, volume) is rescaled accordingly."),
+    hourly_columns: Optional[str] = Query(
+        None,
+        description="Comma-separated hourly columns to return (e.g. 'Q_H,Q_C,Q_HC,T_op'). Default: all columns. pybuildingenergy >= 2.1 returns ~75, so ask only for those you use.",
+    ),
     weather_source: str = Query("pvgis", description="Weather source: 'pvgis' or 'epw'."),
     epw_file: Optional[UploadFile] = File(None, description="EPW weather file (required when weather_source='epw')."),
     bui_json: Optional[str] = Form(None, description="JSON string with the BUI data (required when archetype=False)."),
@@ -393,7 +401,7 @@ async def simulate_building(
             "system_messages": validation["system_messages"],
         },
         "results": {
-            "hourly_building": dataframe_to_records_safe(hourly_sim),
+            "hourly_building": dataframe_to_records_safe(select_hourly_columns(hourly_sim, hourly_columns)),
             "primary_energy_uni11300": uni11300_results,
             # keep commented if you still want to reduce payload size:
             # "annual_building": dataframe_to_records_safe(annual_results_df),
@@ -859,6 +867,13 @@ def generate_report(payload: Dict[str, Any]):
         raise HTTPException(status_code=400, detail="Request JSON must contain 'hourly_sim' and 'building_area'.")
 
     hourly_sim = pd.DataFrame(hourly_records)
+    # The records come from /simulate with a 'timestamp' column; the report resamples
+    # by time, so it needs it back as a DatetimeIndex.
+    if "timestamp" in hourly_sim.columns:
+        hourly_sim["timestamp"] = pd.to_datetime(hourly_sim["timestamp"], errors="coerce")
+        if hourly_sim["timestamp"].isna().any():
+            raise HTTPException(status_code=400, detail="Invalid timestamps in 'hourly_sim'.")
+        hourly_sim = hourly_sim.set_index("timestamp")
 
     with tempfile.TemporaryDirectory() as tmpdir:
         name_report = "energy_report"
@@ -1004,6 +1019,14 @@ async def simulate_uvalues(
     country: Optional[str] = Query(None, description="Country. Required when archetype=True."),
     name: Optional[str] = Query(None, description="Archetype name. Required when archetype=True."),
     floor_area: Optional[float] = Query(None, gt=0, description="Net floor area (m²) for archetypes. If different from the archetype value, the geometry (walls, windows, roof, slab, volume) is rescaled accordingly."),
+    hourly_columns: Optional[str] = Query(
+        None,
+        description="Comma-separated hourly columns to return (e.g. 'Q_H,Q_C,Q_HC,T_op'). Default: all columns. pybuildingenergy >= 2.1 returns ~75, so ask only for those you use.",
+    ),
+    uni11300_hourly: bool = Query(
+        True,
+        description="If False, omit 'hourly_results' (the hourly UNI/TS 11300 series, ~14 MB per scenario) from 'primary_energy_uni11300'; the annual 'summary' is always returned.",
+    ),
     weather_source: str = Query("pvgis", description="Weather source: 'pvgis' or 'epw'."),
     epw_file: Optional[UploadFile] = File(None, description="EPW weather file (required when weather_source='epw')."),
     bui_json: Optional[str] = Form(None, description="JSON string with the BUI (required when archetype=False)."),
@@ -1013,7 +1036,7 @@ async def simulate_uvalues(
     u_window: Optional[float] = Query(None, description="New window U-value (transparent vertical surfaces)."),
     u_slab: Optional[float] = Query(None, description="New slab-to-ground U-value (opaque ground surface)."),
     use_heat_pump: bool = Query(False, description="If True, switch generation to heat pump (system update)."),
-    heat_pump_cop: float = Query(3.2, description="Heat pump COP used for system update (if enabled)."),
+    heat_pump_cop: float = Query(3.2, description="Fallback COP for hours without valid outdoor temperature when use_heat_pump=true."),
     use_pv: bool = Query(False, description="If True, run integrated UNI/TS 11300 + PV analysis within the ECM scenario."),
     pv_kwp: Optional[float] = Query(None, description="Installed PV power [kWp]. Required when use_pv=true."),
     pv_tilt_deg: float = Query(30.0, description="PV tilt [deg]."),
@@ -1025,7 +1048,7 @@ async def simulate_uvalues(
     pv_battery_params_json: Optional[str] = Form(None, description="Optional JSON object for PV battery parameters."),
     uni_generation_mode: str = Query(
         "default",
-        description="UNI/TS 11300 heating generation mask: 'default' or 'condensing_boiler'. If use_heat_pump=true, the heat pump COP from ECM takes precedence.",
+        description="UNI/TS 11300 heating generation mask: 'default' or 'condensing_boiler'. If use_heat_pump=true, the hourly heat pump COP takes precedence.",
     ),
     uni_eta_generation: Optional[float] = Query(
         None,
@@ -1221,8 +1244,8 @@ async def simulate_uvalues(
 
     system_variant = None
     if use_heat_pump:
-        if heat_pump_cop <= 0:
-            raise HTTPException(status_code=400, detail="heat_pump_cop must be > 0.")
+        if not np.isfinite(heat_pump_cop) or heat_pump_cop <= 0:
+            raise HTTPException(status_code=400, detail="heat_pump_cop must be finite and > 0.")
         if base_system is None:
             raise HTTPException(
                 status_code=400,
@@ -1239,6 +1262,13 @@ async def simulate_uvalues(
         use_heat_pump=use_heat_pump,
         heat_pump_cop=heat_pump_cop,
     )
+    if system_variant is not None:
+        cop_model = {
+            "heat_pump_cop_model": "staffell_2012_air_source",
+            "heat_pump_supply_temp_c": _ECM_HEAT_PUMP_SUPPLY_TEMP_C,
+        }
+        system_variant.update(cop_model)
+        uni11300_generation_mask.update(cop_model, metric="cop_fallback")
 
     # 4) Weather handling for EPW (as before)
     epw_path: Optional[str] = None
@@ -1290,6 +1320,7 @@ async def simulate_uvalues(
                     hourly_sim=pd.DataFrame(hourly_sim),
                     use_heat_pump=use_heat_pump,
                     heat_pump_cop=float(heat_pump_cop),
+                    generation_mask=uni11300_generation_mask,
                 )
                 uni11300_results = integrated_results["results"]["uni11300"]
                 pv_hp_results = integrated_results["results"].get("pv_hp")
@@ -1313,9 +1344,9 @@ async def simulate_uvalues(
                     "elements": [],
                     "u_values": {"roof": None, "wall": None, "window": None, "slab": None},
                     "results": {
-                        "hourly_building": clean_and_jsonable(hourly_sim),
+                        "hourly_building": clean_and_jsonable(select_hourly_columns(pd.DataFrame(hourly_sim), hourly_columns)),
                         "annual_building": clean_and_jsonable(annual_results_payload),
-                        "primary_energy_uni11300": clean_and_jsonable(uni11300_results),
+                        "primary_energy_uni11300": clean_and_jsonable(_without_uni_hourly(uni11300_results, uni11300_hourly)),
                         "pv_hp": clean_and_jsonable(pv_hp_results) if pv_hp_results is not None else None,
                     },
                 }
@@ -1380,6 +1411,7 @@ async def simulate_uvalues(
                     hourly_sim=pd.DataFrame(hourly_sim),
                     use_heat_pump=use_heat_pump,
                     heat_pump_cop=float(heat_pump_cop),
+                    generation_mask=uni11300_generation_mask,
                 )
                 uni11300_results = integrated_results["results"]["uni11300"]
                 pv_hp_results = integrated_results["results"].get("pv_hp")
@@ -1408,9 +1440,9 @@ async def simulate_uvalues(
                         "slab": (u_slab if "slab" in elements else None),
                     },
                     "results": {
-                        "hourly_building": clean_and_jsonable(hourly_sim),
+                        "hourly_building": clean_and_jsonable(select_hourly_columns(pd.DataFrame(hourly_sim), hourly_columns)),
                         "annual_building": clean_and_jsonable(annual_results_payload),
-                        "primary_energy_uni11300": clean_and_jsonable(uni11300_results),
+                        "primary_energy_uni11300": clean_and_jsonable(_without_uni_hourly(uni11300_results, uni11300_hourly)),
                         "pv_hp": clean_and_jsonable(pv_hp_results) if pv_hp_results is not None else None,
                     },
                 }
@@ -1459,6 +1491,7 @@ async def compare_ecm_thermal_daly(
     category: Optional[str] = Query(None, description="Building category. Required for an archetype."),
     country: Optional[str] = Query(None, description="Building country. Required for an archetype."),
     name: Optional[str] = Query(None, description="Archetype name. Required for an archetype."),
+    floor_area: Optional[float] = Query(None, gt=0, description="Net floor area (m²) for archetypes. If different from the archetype value, the geometry is rescaled accordingly."),
     weather_source: str = Query("pvgis", description="Weather source: 'pvgis' or 'epw'."),
     epw_file: Optional[UploadFile] = File(None, description="EPW file when weather_source='epw'."),
     bui_json: Optional[str] = Form(None, description="Custom BUI JSON when archetype=false."),
@@ -1492,6 +1525,9 @@ async def compare_ecm_thermal_daly(
         category=category,
         country=country,
         name=name,
+        floor_area=floor_area,
+        hourly_columns="T_op",  # DALY only uses the operative temperature
+        uni11300_hourly=False,
         weather_source=weather_source,
         epw_file=epw_file,
         bui_json=bui_json,
@@ -2938,16 +2974,21 @@ def _build_ecm_uni11300_config(
     return uni_cfg, generation_mask
 
 
+_ECM_HEAT_PUMP_SUPPLY_TEMP_C = 45.0
+
+
 def _apply_heat_pump_to_uni11300_results(
     uni11300_results: Dict[str, Any],
     heat_pump_cop: float,
     fp_electric: float = 2.18,
+    *,
+    outdoor_temperature_c: Optional[pd.Series] = None,
 ) -> Dict[str, Any]:
     """
     Post-process UNI11300 hourly results to represent electric heat pump heating.
     """
-    if heat_pump_cop <= 0:
-        raise HTTPException(status_code=400, detail="heat_pump_cop must be > 0.")
+    if not np.isfinite(heat_pump_cop) or heat_pump_cop <= 0:
+        raise HTTPException(status_code=400, detail="heat_pump_cop must be finite and > 0.")
 
     hourly_records = uni11300_results.get("hourly_results")
     if not isinstance(hourly_records, list) or not hourly_records:
@@ -2957,14 +2998,27 @@ def _apply_heat_pump_to_uni11300_results(
     if df.empty:
         raise HTTPException(status_code=400, detail="UNI11300 hourly_results parsed empty.")
 
-    q_ideal_heat = pd.to_numeric(df.get("Q_ideal_heat_kWh", 0.0), errors="coerce").fillna(0.0).clip(lower=0.0)
+    zeros = pd.Series(0.0, index=df.index)
+    q_ideal_heat = pd.to_numeric(df.get("Q_ideal_heat_kWh", zeros), errors="coerce").fillna(0.0).clip(lower=0.0)
     e_aux_heat = pd.to_numeric(
-        df.get("E_aux_total_heat_kWh", df.get("E_delivered_electric_heat_kWh", 0.0)),
+        df.get("E_aux_total_heat_kWh", df.get("E_delivered_electric_heat_kWh", zeros)),
         errors="coerce",
     ).fillna(0.0).clip(lower=0.0)
-    e_electric_cool = pd.to_numeric(df.get("E_delivered_electric_cool_kWh", 0.0), errors="coerce").fillna(0.0).clip(lower=0.0)
+    e_electric_cool = pd.to_numeric(df.get("E_delivered_electric_cool_kWh", zeros), errors="coerce").fillna(0.0).clip(lower=0.0)
 
-    e_hp_heating = (q_ideal_heat / float(heat_pump_cop)).clip(lower=0.0)
+    cop = float(heat_pump_cop)
+    if outdoor_temperature_c is not None:
+        outdoor_temp = pd.to_numeric(outdoor_temperature_c, errors="coerce").astype(float)
+        valid_outdoor_temp = np.isfinite(outdoor_temp)
+        # Staffell et al. (2012), eq. 4, https://doi.org/10.1039/C2EE22653G.
+        # Evaluate at the nearest fitted boundary for lifts outside 15–60 K.
+        lift = (_ECM_HEAT_PUMP_SUPPLY_TEMP_C - outdoor_temp).clip(15.0, 60.0)
+        hourly_cop = 6.81 - 0.121 * lift + 0.000630 * lift**2
+        # UNI preserves simulation row order, including repeated timestamps.
+        df["heat_pump_cop"] = hourly_cop.where(valid_outdoor_temp, cop).to_numpy()
+        cop = df["heat_pump_cop"]
+
+    e_hp_heating = q_ideal_heat / cop
     e_electric_heat_total = e_hp_heating + e_aux_heat
 
     df["E_hp_heating_kWh"] = e_hp_heating
@@ -2980,7 +3034,7 @@ def _apply_heat_pump_to_uni11300_results(
     if "EP_electric_heat_kWh" in df.columns:
         df["EP_electric_heat_kWh"] = df["EP_heat_total_kWh"]
 
-    ep_cool = pd.to_numeric(df.get("EP_cool_total_kWh", 0.0), errors="coerce").fillna(0.0)
+    ep_cool = pd.to_numeric(df.get("EP_cool_total_kWh", zeros), errors="coerce").fillna(0.0)
     df["EP_total_kWh"] = df["EP_heat_total_kWh"] + ep_cool
 
     summary_fields = [
@@ -3000,14 +3054,28 @@ def _apply_heat_pump_to_uni11300_results(
         for col in summary_fields
         if col in df.columns
     }
-    summary["heat_pump_cop"] = float(heat_pump_cop)
+    if outdoor_temperature_c is None:
+        summary["heat_pump_cop"] = float(heat_pump_cop)
+    else:
+        heat_pump_electricity = summary["E_hp_heating_kWh"]
+        summary["heat_pump_cop"] = (
+            float(q_ideal_heat.sum()) / heat_pump_electricity if heat_pump_electricity > 0 else None
+        )
+        summary["heat_pump_cop_fallback_hours"] = int((~valid_outdoor_temp).sum())
 
     out = copy.deepcopy(uni11300_results)
     out["hourly_results"] = dataframe_to_records_safe(df)
     out["summary"] = summary
     out["heat_pump_applied"] = True
-    out["heat_pump_cop"] = float(heat_pump_cop)
+    out["heat_pump_cop"] = summary["heat_pump_cop"]
     return out
+
+
+def _without_uni_hourly(uni11300_results: Any, include_hourly: bool) -> Any:
+    """Drop the (large) hourly UNI/TS 11300 series from a result dict when not requested."""
+    if include_hourly or not isinstance(uni11300_results, dict):
+        return uni11300_results
+    return {k: v for k, v in uni11300_results.items() if k != "hourly_results"}
 
 
 def _compute_ecm_uni11300_results(
@@ -3040,10 +3108,14 @@ def _compute_ecm_uni11300_results(
             fp_electric = float((heating_params_payload or {}).get("fp_electric", 2.18))
         except Exception:
             fp_electric = 2.18
+        outdoor_temperature_c = None
+        if generation_mask.get("heat_pump_cop_model"):
+            outdoor_temperature_c = hourly_df.get("T_ext", pd.Series(np.nan, index=hourly_df.index))
         uni11300_results = _apply_heat_pump_to_uni11300_results(
             uni11300_results=uni11300_results,
             heat_pump_cop=float(heat_pump_cop),
             fp_electric=fp_electric,
+            outdoor_temperature_c=outdoor_temperature_c,
         )
 
     out = copy.deepcopy(uni11300_results)
@@ -3106,6 +3178,7 @@ def _run_iso52016_uni11300_pv_pipeline(
     hourly_sim: Optional[pd.DataFrame] = None,
     use_heat_pump: bool = False,
     heat_pump_cop: float = 3.2,
+    generation_mask: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Shared one-shot pipeline:
@@ -3166,14 +3239,22 @@ def _run_iso52016_uni11300_pv_pipeline(
     elif not isinstance(hourly_sim, pd.DataFrame):
         hourly_sim = pd.DataFrame(hourly_sim)
 
-    uni11300_results = _compute_uni11300_full_from_hourly_df(
-        hourly_df=hourly_sim,
-        input_unit=uni_input_unit,
-        heating_params_payload=heating_params_payload,
-        cooling_params_payload=cooling_params_payload,
-    )
+    if generation_mask is not None:
+        uni11300_results = _compute_ecm_uni11300_results(
+            hourly_sim=hourly_sim,
+            uni_cfg=uni_cfg,
+            generation_mask=generation_mask,
+            heat_pump_cop=heat_pump_cop,
+        )
+    else:
+        uni11300_results = _compute_uni11300_full_from_hourly_df(
+            hourly_df=hourly_sim,
+            input_unit=uni_input_unit,
+            heating_params_payload=heating_params_payload,
+            cooling_params_payload=cooling_params_payload,
+        )
 
-    if use_heat_pump:
+    if use_heat_pump and generation_mask is None:
         try:
             fp_electric = float((heating_params_payload or {}).get("fp_electric", 2.18))
         except Exception:
@@ -3219,7 +3300,7 @@ def _run_iso52016_uni11300_pv_pipeline(
             },
             "heat_pump": {
                 "enabled": bool(use_heat_pump),
-                "cop": float(heat_pump_cop) if use_heat_pump else None,
+                "cop": uni11300_results.get("heat_pump_cop"),
             },
         },
         "results": {
