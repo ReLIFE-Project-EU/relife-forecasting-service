@@ -1,6 +1,6 @@
 """
 Check the extended country archetypes in building_examples.py against the Excel
-workbooks in "EU_new archetypes/" (one sheet per archetype, e.g. AT_SFH_1946-1969).
+workbooks in "sources/xlsx/" (one sheet per archetype, e.g. AT_SFH_1946-1969).
 
   python scripts/check_archetypes_vs_excel.py
 Exit code 1 if any value differs.
@@ -19,6 +19,7 @@ from relife_forecasting import building_examples as be
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {  # spec key -> (group, parameter) in the sheet
     "n_floors": ("Geometry", "Floors"),
+    "net_floor_area": ("Geometry", "Conditioned floor area (building)"),
     "exposed_perimeter": ("Geometry", "Perimeter (external, estimated)"),
     "roof_area": ("Geometry", "Building footprint / ground area"),
     "slab_area": ("Geometry", "Building footprint / ground area"),
@@ -39,7 +40,7 @@ def main() -> int:
     specs = be._EXTENDED_ARCHETYPE_SPECS
     problems = []
     seen = set()
-    for path in sorted(glob.glob(str(ROOT / "EU_new archetypes" / "[!~]*.xlsx"))):
+    for path in sorted(glob.glob(str(ROOT / "sources" / "xlsx" / "[!~]*.xlsx"))):
         for ws in openpyxl.load_workbook(path, data_only=True):
             seen.add(ws.title)
             rows = {

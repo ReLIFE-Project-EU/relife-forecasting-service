@@ -81,7 +81,7 @@ def test_air_change_and_thermal_bridges_follow_the_construction_period():
         )
         tb.append(bui["building_parameters"]["construction"]["thermal_bridge_heat_W_K"] / env)
     assert ach == sorted(ach, reverse=True) and 0.4 <= min(ach) and max(ach) <= 1.0
-    assert tb == sorted(tb, reverse=True)
+    assert all(x >= y - 1e-9 for x, y in zip(tb, tb[1:]))
     assert tb[0] > tb[-1]
 
 

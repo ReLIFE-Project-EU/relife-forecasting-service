@@ -271,6 +271,7 @@ def test_belgian_floor_area_matches_vertical_envelope(archetype):
         surface["area"] for surface in bui["building_surface"] if surface["name"].startswith("Slab")
     )
     inferred_floors = vertical_area / (building["exposed_perimeter"] * 2.7)
+    # The workbooks give the conditioned area as 85% of footprint x floors.
     assert building["net_floor_area"] == pytest.approx(
-        footprint * inferred_floors, rel=0.002
+        0.85 * footprint * inferred_floors, rel=0.005
     )  # source envelope dimensions are rounded

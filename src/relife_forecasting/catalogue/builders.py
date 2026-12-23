@@ -116,9 +116,9 @@ _ACH_BY_PERIOD = {
 _TB_DELTA_U_BY_PERIOD = {
     "0-1945": 0.10,
     "1946-1969": 0.10,
-    "1970-1979": 0.08,
+    "1970-1979": 0.10,
     "1980-1989": 0.08,
-    "1990-1999": 0.06,
+    "1990-1999": 0.08,
     "2000-2010": 0.05,
     "2011-now": 0.03,
 }
@@ -133,37 +133,38 @@ _APPLIANCE_LOAD_BY_CLASS = {
 }
 
 
-# Heating degree days per country: Eurostat nrg_chdd_a (indic_nrg=HDD), mean of 2014-2023.
-# Used only to estimate the design outdoor temperature when sizing heating capacities.
-# (The workbooks list 1415 for Belgium, which is wrong: Eurostat gives ~2541.)
+# Heating degree days per country, as in the "Archetypes_21_12_2026" workbooks (Climate > HDD):
+# Eurostat nrg_chddr2_a (NUTS2) weighted by population (tgs00096) and scaled to the national
+# 2014-2023 mean of nrg_chdd_a. Used only to estimate the design outdoor temperature when
+# sizing heating capacities.
 _HDD_BY_COUNTRY = {
-    Country.AUSTRIA.value: 3374,
-    Country.BELGIUM.value: 2541,
-    Country.BULGARIA.value: 2399,
-    Country.CROATIA.value: 2182,
+    Country.AUSTRIA.value: 3136,
+    Country.BELGIUM.value: 2432,
+    Country.BULGARIA.value: 2473,
+    Country.CROATIA.value: 2205,
     Country.CYPRUS.value: 669,
-    Country.CZECH_REPUBLIC.value: 3145,
-    Country.DENMARK.value: 3059,
+    Country.CZECH_REPUBLIC.value: 3114,
+    Country.DENMARK.value: 3048,
     Country.ESTONIA.value: 4032,
-    Country.FINLAND.value: 5328,
-    Country.FRANCE.value: 2229,
-    Country.GERMANY.value: 2849,
-    Country.GREECE.value: 1559,
-    Country.HUNGARY.value: 2548,
-    Country.IRELAND.value: 2694,
-    Country.ITALY.value: 1873,
+    Country.FINLAND.value: 4768,
+    Country.FRANCE.value: 2258,
+    Country.GERMANY.value: 2773,
+    Country.GREECE.value: 1379,
+    Country.HUNGARY.value: 2529,
+    Country.IRELAND.value: 2721,
+    Country.ITALY.value: 1860,
     Country.LATVIA.value: 3850,
-    Country.LITHUANIA.value: 3652,
+    Country.LITHUANIA.value: 3666,
     Country.LUXEMBOURG.value: 2888,
     Country.MALTA.value: 466,
-    Country.NETHERLANDS.value: 2499,
-    Country.POLAND.value: 3156,
-    Country.PORTUGAL.value: 1143,
-    Country.ROMANIA.value: 2790,
-    Country.SLOVAKIA.value: 3081,
-    Country.SLOVENIA.value: 2657,
-    Country.SPAIN.value: 1678,
-    Country.SWEDEN.value: 5034,
+    Country.NETHERLANDS.value: 2456,
+    Country.POLAND.value: 3134,
+    Country.PORTUGAL.value: 1138,
+    Country.ROMANIA.value: 2742,
+    Country.SLOVAKIA.value: 3003,
+    Country.SLOVENIA.value: 2650,
+    Country.SPAIN.value: 1495,
+    Country.SWEDEN.value: 3893,
 }
 _SOLAR_ABSORPTANCE_EXTERNAL = 0.6  # medium-coloured roof and walls, the same on every orientation
 _COOLING_CAPACITY_W_PER_M2 = (
@@ -568,13 +569,11 @@ SYSTEM_CONDENSING_BOILER_RADIATORS: dict[str, Any] = {
 
 
 def build_archetype(name: str, spec: ArchetypeSpec) -> dict[str, Any]:
-    # Some specs ship a placeholder net_floor_area of 0.0. A zero area breaks
-    # per-m2 metrics and gets silently coerced to 1.0 m2 by
-    # sanitize_and_validate_BUI(fix=True), which distorts internal gains,
-    # thermal capacity, and occupancy ventilation in the ISO 52016 run.
-    # Derive it from the footprint instead: ground slab area x floors.
-    # (The Belgian workbook gives the area per *dwelling*, while footprint, walls
-    # and perimeter are per *building*, so those specs also use the placeholder.)
+    # net_floor_area is the conditioned floor area of the whole building from the
+    # workbooks (footprint x floors x 0.85). A zero or negative value is a placeholder:
+    # it would be coerced to 1.0 m2 by sanitize_and_validate_BUI(fix=True) and distort
+    # internal gains, thermal capacity and occupancy ventilation, so fall back to the
+    # gross area (ground slab area x floors).
     net_floor_area = spec["net_floor_area"]
     if net_floor_area <= 0:
         net_floor_area = spec["slab_area"] * spec["n_floors"]
