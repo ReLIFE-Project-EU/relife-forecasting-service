@@ -15,16 +15,18 @@ from typing import Annotated, Any
 
 import numpy as np
 import pandas as pd
-from fastapi import Body, FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import Body, FastAPI, File, Form, HTTPException, Query, Request, UploadFile, status
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 
 from relife_forecasting.config.logging import configure_logging
 from relife_forecasting.routes import archetypes, health
 
 try:
+    from relife_forecasting.utils.external_services import ExternalServiceError
     from relife_forecasting.utils.retry import retry_on_transient_error
 except ImportError:
+    from utils.external_services import ExternalServiceError
     from utils.retry import retry_on_transient_error
 
 # Prefer your package imports; keep a small fallback to reduce friction during refactors.
@@ -113,6 +115,21 @@ app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 app.include_router(health.router)
 app.include_router(archetypes.router)
+
+
+@app.exception_handler(ExternalServiceError)
+async def external_service_error_handler(
+    _request: Request, exc: ExternalServiceError
+) -> JSONResponse:
+    """Tell clients which external service failed, instead of a generic 500."""
+    return JSONResponse(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        content={
+            "detail": str(exc),
+            "code": exc.code,
+            "service": exc.service,
+        },
+    )
 
 
 # -----------------------------------------------------------------------------
@@ -3588,6 +3605,8 @@ def _run_iso52016_uni11300_pv_pipeline(
                 weather_source="pvgis",
                 sankey_graph=False,
             )
+        except ExternalServiceError:
+            raise
         except Exception as exc:
             raise HTTPException(
                 status_code=500, detail=f"ISO52016 simulation failed: {type(exc).__name__}: {exc}"

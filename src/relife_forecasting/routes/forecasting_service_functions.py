@@ -12,10 +12,13 @@ import pandas as pd
 import pybuildingenergy as pybui
 from fastapi import HTTPException
 from pydantic import BaseModel, Field
+from requests.exceptions import RequestException
 
 try:
+    from relife_forecasting.utils.external_services import PVGIS, ExternalServiceError
     from relife_forecasting.utils.retry import retry_on_transient_error
 except ImportError:
+    from utils.external_services import PVGIS, ExternalServiceError
     from utils.retry import retry_on_transient_error
 
 try:
@@ -313,6 +316,11 @@ def run_iso52016_simulation(
             bui_prepared,
             **kwargs,
         )
+    except RequestException as exc:
+        if weather_source != PVGIS:
+            raise
+        logger.warning("PVGIS weather request failed: %s", exc)
+        raise ExternalServiceError(PVGIS) from exc
     except KeyError as exc:
         detail = str(exc)
         if detail in {"'building'", "'building_type_class'"} or "building_type_class" in detail:
