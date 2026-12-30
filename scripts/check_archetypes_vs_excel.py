@@ -18,6 +18,8 @@ from relife_forecasting import building_examples as be
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {  # spec key -> (group, parameter) in the sheet
+    "latitude": ("Climate", "Latitude"),
+    "longitude": ("Climate", "Longitude"),
     "n_floors": ("Geometry", "Floors"),
     "net_floor_area": ("Geometry", "Conditioned floor area (building)"),
     "exposed_perimeter": ("Geometry", "Perimeter (external, estimated)"),
