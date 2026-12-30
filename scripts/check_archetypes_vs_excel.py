@@ -52,6 +52,11 @@ def main() -> int:
             if spec is None:
                 problems.append(f"{ws.title}: sheet has no spec in the code")
                 continue
+            system = rows.get(("Heating system", "System type"))
+            if spec["heating_system"] != system:
+                problems.append(
+                    f"{ws.title}: heating_system code={spec['heating_system']} sheet={system}"
+                )
             for key, label in FIELDS.items():
                 expected, actual = rows.get(label), spec.get(key)
                 if (

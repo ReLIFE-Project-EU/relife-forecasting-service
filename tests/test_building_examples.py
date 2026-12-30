@@ -15,6 +15,7 @@ from relife_forecasting.catalogue.spec import (
     BuildingTypeClass,
     ConstructionClass,
     Country,
+    HeatingSystem,
     WeatherLocation,
 )
 
@@ -139,6 +140,7 @@ def sample_spec(**overrides) -> ArchetypeSpec:
         "roof_thermal_capacity": 100.0,
         "slab_thermal_capacity": 200.0,
         "wall_thermal_capacity": 300.0,
+        "heating_system": HeatingSystem.GAS_BOILER.value,
         "heating_eta_generation": 0.8,
         "cooling_cop_generation": 3.0,
         "dhw_eta_generation": 0.9,
