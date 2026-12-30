@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from relife_forecasting.building_examples import BUILDING_ARCHETYPES
+from relife_forecasting.catalogue.records import source_records
 from relife_forecasting.catalogue.spec import BuildingCategory, Country
 from relife_forecasting.routes.archetypes import router
 
@@ -12,15 +13,14 @@ client = TestClient(app)
 
 
 @pytest.mark.parametrize(
-    "name,country,building_type,wall_area,window_area",
+    "name,country,building_type",
     [
-        ("AT_SFH_1946-1969", Country.AUSTRIA, BuildingCategory.SINGLE_FAMILY_HOUSE, 176.7, 36.2),
-        ("SE_AB_1990-1999", Country.SWEDEN, BuildingCategory.APARTMENT_BUILDINGS, 900.7, 327.9),
+        ("AT_SFH_1946-1969", Country.AUSTRIA, BuildingCategory.SINGLE_FAMILY_HOUSE),
+        ("SE_AB_1990-1999", Country.SWEDEN, BuildingCategory.APARTMENT_BUILDINGS),
     ],
 )
-def test_capex_returns_reference_envelope_areas(
-    name, country, building_type, wall_area, window_area
-):
+def test_capex_returns_reference_envelope_areas(name, country, building_type):
+    spec = source_records()[name]
     filters = {"name": name, "country": country, "building_type": building_type}
     response = client.get("/building/archetypes_info_capex", params=filters)
     assert response.status_code == 200
@@ -29,8 +29,10 @@ def test_capex_returns_reference_envelope_areas(
     assert result["count"] == len(result["archetypes"]) == 1
     summary = result["archetypes"][0]
     assert (summary["name"], summary["country"]) == (name, country)
-    assert summary["surfaces"]["wall"]["area"] == pytest.approx(wall_area)
-    assert summary["surfaces"]["window"]["area"] == pytest.approx(window_area)
+    assert summary["surfaces"]["wall"]["area"] == pytest.approx(
+        spec["wall_area"] - spec["window_area"]
+    )
+    assert summary["surfaces"]["window"]["area"] == pytest.approx(spec["window_area"])
 
 
 @pytest.mark.parametrize(
