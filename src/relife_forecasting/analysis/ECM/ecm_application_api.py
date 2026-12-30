@@ -827,6 +827,7 @@ def _build_uni_config_for_task(
         heating_params["eta_generation"] = float(
             uni_eta_generation if uni_eta_generation is not None else 1.1
         )
+        heating_params["electric_generator"] = False
     elif uni_eta_generation is not None:
         heating_params["eta_generation"] = float(uni_eta_generation)
 

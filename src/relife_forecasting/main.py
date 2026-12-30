@@ -3321,6 +3321,7 @@ def _build_ecm_uni11300_config(
             heating_params["eta_generation"] = float(
                 requested_eta_generation if requested_eta_generation is not None else 1.1
             )
+            heating_params["electric_generator"] = False
         elif requested_eta_generation is not None:
             heating_params["eta_generation"] = float(requested_eta_generation)
 
@@ -3342,6 +3343,7 @@ def _build_ecm_uni11300_config(
             float(heating_params["eta_generation"]) if "eta_generation" in heating_params else None
         ),
         "heat_pump_cop": float(heat_pump_cop) if applied_mode == "heat_pump" else None,
+        "electric_generator": bool(use_heat_pump or heating_params.get("electric_generator")),
         "input_unit": uni_cfg["input_unit"],
     }
 

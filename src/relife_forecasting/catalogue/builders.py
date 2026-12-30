@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .spec import ArchetypeSpec, BuildingTypeClass, Country
+from .spec import ELECTRIC_HEATING_SYSTEMS, ArchetypeSpec, BuildingTypeClass, Country
 
 # -----------------------------------------------------------------------------
 # Envelope archetypes (provided dataset)
@@ -448,6 +448,7 @@ def _make_extended_building(
 
 def _make_extended_uni11300(
     *,
+    electric_generator: bool,
     heating_eta_generation: float,
     cooling_cop_generation: float,
     dhw_eta_generation: float,
@@ -470,6 +471,7 @@ def _make_extended_uni11300(
             "aux_generation_fraction": 0.015,
             "fp_thermal": 1.05,
             "fp_electric": fp_electric,
+            "electric_generator": electric_generator,
         },
         "cooling_params": {
             "eta_emission": 0.97,
@@ -613,6 +615,7 @@ def build_archetype(name: str, spec: ArchetypeSpec) -> dict[str, Any]:
         ),
     )
     uni = _make_extended_uni11300(
+        electric_generator=spec["heating_system"] in ELECTRIC_HEATING_SYSTEMS,
         heating_eta_generation=spec["heating_eta_generation"],
         cooling_cop_generation=spec["cooling_cop_generation"],
         dhw_eta_generation=spec["dhw_eta_generation"],

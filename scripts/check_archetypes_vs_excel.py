@@ -18,6 +18,8 @@ from relife_forecasting import building_examples as be
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {  # spec key -> (group, parameter) in the sheet
+    "latitude": ("Climate", "Latitude"),
+    "longitude": ("Climate", "Longitude"),
     "n_floors": ("Geometry", "Floors"),
     "net_floor_area": ("Geometry", "Conditioned floor area (building)"),
     "exposed_perimeter": ("Geometry", "Perimeter (external, estimated)"),
@@ -52,6 +54,11 @@ def main() -> int:
             if spec is None:
                 problems.append(f"{ws.title}: sheet has no spec in the code")
                 continue
+            system = rows.get(("Heating system", "System type"))
+            if spec["heating_system"] != system:
+                problems.append(
+                    f"{ws.title}: heating_system code={spec['heating_system']} sheet={system}"
+                )
             for key, label in FIELDS.items():
                 expected, actual = rows.get(label), spec.get(key)
                 if (

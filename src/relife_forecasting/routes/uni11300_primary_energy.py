@@ -64,6 +64,9 @@ class HeatingSystemParams:
     Primary energy factors:
       - fp_thermal
       - fp_electric
+
+    Energy carrier:
+      - electric_generator: the generator runs on electricity, with eta_generation as its COP
     """
 
     eta_emission: NumberOrSeries = 0.95
@@ -82,6 +85,8 @@ class HeatingSystemParams:
 
     fp_thermal: NumberOrSeries = 1.05
     fp_electric: NumberOrSeries = 2.18
+
+    electric_generator: bool = False
 
 
 @dataclass(frozen=True)
@@ -197,6 +202,10 @@ def compute_heating_from_ideal(
 
     E_delivered_thermal = Q_gen_in
     E_delivered_electric = E_aux_total
+    if params.electric_generator:
+        # Same formula as use_heat_pump=true: the COP applies to the ideal load, without losses.
+        E_delivered_thermal = _as_series(0.0, idx)
+        E_delivered_electric = q_ideal / eta_gen + E_aux_total
 
     EP_thermal = E_delivered_thermal * fp_th
     EP_electric = E_delivered_electric * fp_el

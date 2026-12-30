@@ -15,6 +15,7 @@ from relife_forecasting.catalogue.spec import (
     BuildingTypeClass,
     ConstructionClass,
     Country,
+    HeatingSystem,
     WeatherLocation,
 )
 
@@ -75,13 +76,13 @@ def test_builtin_archetype_inventory():
     assert len(names) == len(expected)
 
 
-def test_archetype_defaults_to_its_capital():
+def test_archetype_defaults_to_its_country_location():
     spec = records.source_records()["GR_SFH_1946-1969"]
-    capital = COUNTRY_WEATHER_LOCATIONS[Country.GREECE]
-    assert (spec["latitude"], spec["longitude"]) == (capital.latitude, capital.longitude)
+    location = COUNTRY_WEATHER_LOCATIONS[Country.GREECE]
+    assert (spec["latitude"], spec["longitude"]) == (location.latitude, location.longitude)
 
 
-def test_unnamed_weather_location_overrides_capital(monkeypatch):
+def test_unnamed_weather_location_overrides_country_location(monkeypatch):
     name = "AT_SFH_1946-1969"
     location = WeatherLocation(latitude=47.8095, longitude=13.055)
     monkeypatch.setitem(records.at.RECORDS[name], "weather_location", location)
@@ -139,6 +140,7 @@ def sample_spec(**overrides) -> ArchetypeSpec:
         "roof_thermal_capacity": 100.0,
         "slab_thermal_capacity": 200.0,
         "wall_thermal_capacity": 300.0,
+        "heating_system": HeatingSystem.GAS_BOILER.value,
         "heating_eta_generation": 0.8,
         "cooling_cop_generation": 3.0,
         "dhw_eta_generation": 0.9,

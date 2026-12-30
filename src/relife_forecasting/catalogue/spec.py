@@ -50,6 +50,30 @@ class ConstructionClass(StrEnum):
     III = "class_iii"
 
 
+class HeatingSystem(StrEnum):
+    """Values match "Heating system > System type" in the workbooks."""
+
+    GAS_BOILER = "Gas boiler (non-condensing)"
+    GAS_CONDENSING_BOILER = "Gas boiler (condensing)"
+    OIL_BOILER = "Oil boiler (standard)"
+    OIL_LOW_TEMPERATURE_BOILER = "Oil boiler (low-temperature)"
+    OIL_CONDENSING_BOILER = "Oil boiler (condensing)"
+    BIOMASS_BOILER = "Biomass boiler/stove (wood, pellets)"
+    DISTRICT_HEATING = "District heating substation"
+    DIRECT_ELECTRIC = "Direct electric heating"
+    AIR_TO_AIR_HEAT_PUMP = "Air-to-air heat pump (split units) — seasonal COP"
+    AIR_TO_WATER_HEAT_PUMP = "Air-to-water heat pump — seasonal COP"
+
+
+ELECTRIC_HEATING_SYSTEMS = frozenset(
+    {
+        HeatingSystem.DIRECT_ELECTRIC,
+        HeatingSystem.AIR_TO_AIR_HEAT_PUMP,
+        HeatingSystem.AIR_TO_WATER_HEAT_PUMP,
+    }
+)
+
+
 @dataclass(frozen=True, slots=True)
 class WeatherLocation:
     name: str | None = None
@@ -88,6 +112,7 @@ class ArchetypeRecord(TypedDict):
     window_u: float
     window_height: float
     window_width: float
+    heating_system: str
     heating_eta_generation: float
     cooling_cop_generation: float
     dhw_eta_generation: float

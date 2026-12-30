@@ -409,6 +409,7 @@ def _compute_uni_from_building_hourly(
         if eta_generation is not None:
             with suppress(TypeError, ValueError, OverflowError):
                 heating_kwargs["eta_generation"] = float(eta_generation)
+        heating_kwargs["electric_generator"] = bool(generation_mask.get("electric_generator"))
 
     results_df = compute_primary_energy_from_hourly_ideal(
         df_hourly=ideal,
