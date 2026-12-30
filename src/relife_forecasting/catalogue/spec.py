@@ -48,6 +48,7 @@ class ConstructionClass(StrEnum):
     I = "class_i"
     II = "class_ii"
     III = "class_iii"
+    DISTRIBUTED = "class_d"
 
 
 @dataclass(frozen=True, slots=True)
